@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Wall ðŸ’œ Madam Jii</title>
+    <meta name="description" content="A special birthday celebration for Madam Jii">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .meme-page-title {
+            text-align: center;
+            padding: 3rem 1rem 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .meme-feed {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+            padding: 2rem 1rem 4rem;
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .meme-card {
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(216, 180, 254, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(216, 180, 254, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: fadeSlideUp 0.6s ease both;
+            position: relative;
+        }
+
+        .meme-card:nth-child(1) {
+            animation-delay: 0.1s
+        }
+
+        .meme-card:nth-child(2) {
+            animation-delay: 0.25s
+        }
+
+        .meme-card:nth-child(3) {
+            animation-delay: 0.4s
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .meme-card:hover {
+            transform: scale(1.02) translateY(-4px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), 0 0 35px rgba(216, 180, 254, 0.35);
+        }
+
+        .meme-card img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            max-height: 550px;
+        }
+
+        .meme-caption {
+            padding: 1rem 1.4rem 1.2rem;
+            font-size: 1rem;
+            font-style: italic;
+            color: rgba(216, 180, 254, 0.9);
+            text-align: center;
+        }
+
+        .meme-number {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            background: rgba(139, 92, 246, 0.75);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 3px 10px;
+            border-radius: 20px;
+            backdrop-filter: blur(6px);
+            z-index: 5;
+        }
+
+        .scroll-hint {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(216, 180, 254, 0.5);
+            margin-top: -1rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 10;
+            letter-spacing: 0.05em;
+            animation: pulseHint 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseHint {
+
+            0%,
+            100% {
+                opacity: 0.5
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        .btn-wrapper {
+            text-align: center;
+            margin: 2rem 0 4rem;
+            position: relative;
+            z-index: 10
+        }
+    </style>
+</head>
+
+<body class="fade-out">
+    <canvas id="starfield"></canvas>
+
+    <div class="meme-page-title animate-in">
+        <h2 class="glow-text">Meme Wall ðŸ˜‚ðŸ’œ<br><span style="font-size:1rem;opacity:0.7;">For Madam Jii</span></h2>
+    </div>
+
+    <p class="scroll-hint">â†“ scroll down for more â†“</p>
+
+    <div class="meme-feed">
+
+        <!-- MEME 1 -->
+        <div class="meme-card">
+            <span class="meme-number">#1</span>
+            <img src="meme.jpg" alt="Meme 1">
+            <p class="meme-caption">When it's your birthday and the whole universe celebrates you ðŸŽ‰</p>
+        </div>
+
+        <!-- MEME 2 -->
+        <div class="meme-card">
+            <span class="meme-number">#2</span>
+            <img src="meme1.jpg" alt="Meme 2">
+            <p class="meme-caption">Happy Birthday Madam Jii ðŸ’œðŸŽ‚</p>
+        </div>
+
+        <!-- MEME 3 -->
+        <div class="meme-card">
+            <span class="meme-number">#3</span>
+            <img src="meme2.jpg" alt="Meme 3">
+            <p class="meme-caption">Another year wiser, another year more legendary âœ¨</p>
+        </div>
+
+        <!--
+        â•â• HOW TO ADD MORE MEMES â•â•
+        1. Save your image as meme3.jpg, meme4.jpg, etc in this folder
+        2. Copy-paste the block below, update the number + src + caption
+
+        <div class="meme-card">
+            <span class="meme-number">#4</span>
+            <img src="meme4.jpg" alt="Meme 4">
+            <p class="meme-caption">Your caption here</p>
+        </div>
+        -->
+
+    </div>
+
+    <div class="btn-wrapper animate-in">
+        <a href="birthday.html" class="btn">â† Back</a>
+        <a href="game.html" class="btn">Next â†’</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

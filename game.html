@@ -1,0 +1,927 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Box ðŸŽ‚ Madam Jii</title>
+    <meta name="description" content="A special birthday celebration for Madam Jii">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* â”€â”€ PAGE LAYOUT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .game-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem 5rem;
+        }
+
+        .game-title {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(216, 180, 254, 0.6);
+            margin-bottom: 2rem;
+            letter-spacing: 0.06em;
+        }
+
+        /* â”€â”€ GIFT BOX INTRO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        #gift-intro {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        #gift-intro.hide {
+            opacity: 0;
+            transform: scale(1.3);
+            pointer-events: none;
+        }
+
+        .gift-box-svg {
+            font-size: 9rem;
+            filter: drop-shadow(0 0 20px rgba(216, 180, 254, 0.6));
+            transition: transform 0.2s ease;
+        }
+
+        #gift-intro:hover .gift-box-svg {
+            transform: scale(1.08) rotate(-3deg);
+        }
+
+        .click-hint {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: rgba(216, 180, 254, 0.7);
+            letter-spacing: 0.1em;
+            animation: pulse-text 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-text {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* â”€â”€ SCENE BOX â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        #scene-box {
+            display: none;
+            opacity: 0;
+            width: min(700px, 95vw);
+            background: linear-gradient(145deg, rgba(30, 10, 60, 0.95), rgba(20, 5, 45, 0.98));
+            border: 1px solid rgba(216, 180, 254, 0.25);
+            border-radius: 28px;
+            box-shadow: 0 0 60px rgba(139, 92, 246, 0.3), inset 0 0 40px rgba(0, 0, 0, 0.4);
+            padding: 2rem 2rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: opacity 0.8s ease;
+        }
+
+        #scene-box.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* sparkle bg */
+        #scene-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .scene-top-label {
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            color: rgba(216, 180, 254, 0.4);
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* â”€â”€ TABLE / FLOOR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .scene-floor {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            background: linear-gradient(180deg, rgba(50, 20, 90, 0.4) 0%, rgba(70, 30, 110, 0.6) 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(216, 180, 254, 0.1);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 1rem 0;
+            overflow: visible;
+        }
+
+        /* floating sparkles */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* â”€â”€ ITEM CARDS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s ease;
+            user-select: none;
+        }
+
+        .item:hover {
+            transform: translateY(-8px) scale(1.08);
+        }
+
+        .item:active {
+            transform: scale(0.95);
+        }
+
+        .item-emoji {
+            font-size: 4.5rem;
+            line-height: 1;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+            transition: filter 0.3s ease;
+        }
+
+        .item:hover .item-emoji {
+            filter: drop-shadow(0 0 18px rgba(216, 180, 254, 0.8));
+        }
+
+        .item-label {
+            margin-top: 6px;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            color: rgba(216, 180, 254, 0.5);
+            text-transform: uppercase;
+        }
+
+        /* â”€â”€ CAKE SPECIFIC â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        #cake-item .item-emoji {
+            font-size: 5.5rem;
+        }
+
+        /* â”€â”€ POPUP MESSAGES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .popup-msg {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%) translateY(0);
+            background: rgba(139, 92, 246, 0.85);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s, transform 0.4s;
+            z-index: 50;
+        }
+
+        .popup-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        /* â”€â”€ BALLOON POP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        #balloon-item.popped .item-emoji::after {
+            content: 'ðŸ’¥';
+        }
+
+        /* â”€â”€ KNIFE ANIMATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        #cutting-scene {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 0, 20, 0.92);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+        }
+
+        #cutting-scene.active {
+            display: flex;
+        }
+
+        .cut-stage {
+            position: relative;
+            width: min(380px, 90vw);
+            height: 420px;
+        }
+
+        /* Big cake */
+        #big-cake {
+            font-size: 10rem;
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: drop-shadow(0 0 30px rgba(216, 180, 254, 0.5));
+            transition: filter 0.3s;
+        }
+
+        /* Candles flicker */
+        #big-cake.flicker {
+            animation: cakeFlicker 0.3s ease-in-out 4;
+        }
+
+        @keyframes cakeFlicker {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 30px rgba(216, 180, 254, 0.5)) brightness(1);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 50px rgba(255, 200, 50, 0.9)) brightness(1.3);
+            }
+        }
+
+        /* Knife */
+        #knife {
+            font-size: 3.5rem;
+            position: absolute;
+            top: 0px;
+            left: 50%;
+            transform: translateX(-50%) rotate(180deg);
+            opacity: 0;
+            transition: top 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s;
+            z-index: 5;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+        }
+
+        #knife.drop {
+            top: 170px;
+            opacity: 1;
+        }
+
+        #knife.done {
+            top: 230px;
+        }
+
+        /* Cake cut (split) */
+        #cake-left,
+        #cake-right {
+            font-size: 7rem;
+            position: absolute;
+            bottom: 60px;
+            opacity: 0;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
+        }
+
+        #cake-left {
+            left: 20px;
+            transform: translateX(0) rotate(0deg);
+        }
+
+        #cake-right {
+            right: 20px;
+            transform: translateX(0) rotate(0deg);
+        }
+
+        #cake-left.split {
+            transform: translateX(-40px) rotate(-15deg);
+            opacity: 1;
+        }
+
+        #cake-right.split {
+            transform: translateX(40px) rotate(15deg);
+            opacity: 1;
+        }
+
+        /* Celebration message */
+        #celebrate-msg {
+            margin-top: 2rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+            padding: 0 1rem;
+        }
+
+        #celebrate-msg.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #celebrate-msg h2 {
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            color: #d8b4fe;
+            text-shadow: 0 0 20px rgba(216, 180, 254, 0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        #celebrate-msg p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.75);
+            font-style: italic;
+            max-width: 360px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.7;
+        }
+
+        .replay-btn {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+            letter-spacing: 0.05em;
+        }
+
+        .replay-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+        }
+
+        /* â”€â”€ NOTE POPUP (gift/envelope) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        #note-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 0, 20, 0.85);
+            z-index: 900;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+        }
+
+        #note-overlay.active {
+            display: flex;
+        }
+
+        .note-card {
+            background: linear-gradient(145deg, rgba(40, 15, 80, 0.98), rgba(25, 5, 55, 0.98));
+            border: 1px solid rgba(216, 180, 254, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            max-width: 360px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.4);
+            animation: noteIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes noteIn {
+            from {
+                transform: scale(0.5) rotate(-5deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .note-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .note-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .note-close {
+            background: transparent;
+            border: 1px solid rgba(216, 180, 254, 0.4);
+            color: #d8b4fe;
+            padding: 8px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .note-close:hover {
+            background: rgba(216, 180, 254, 0.15);
+        }
+
+        /* â”€â”€ CONFETTI â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* â”€â”€ BOTTOM NAV â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .btn-wrapper {
+            text-align: center;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* â”€â”€ FLOATING HEARTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        .float-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 500;
+            font-size: 1.5rem;
+            animation: heartFloat 1.5s ease-out forwards;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* â”€â”€ BALLOON POP â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        @keyframes popAnim {
+            0% {
+                transform: scale(1);
+            }
+
+            30% {
+                transform: scale(1.4);
+            }
+
+            60% {
+                transform: scale(0.6);
+            }
+
+            100% {
+                transform: scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .pop-anim {
+            animation: popAnim 0.5s ease forwards !important;
+        }
+    </style>
+</head>
+
+<body class="fade-out">
+    <canvas id="starfield"></canvas>
+
+    <div class="game-wrapper">
+        <div class="game-title animate-in">
+            <h2 class="glow-text">ðŸŽ A Little Surprise</h2>
+        </div>
+        <p class="game-subtitle animate-in">Click the box to open your birthday treat ðŸ’œ</p>
+
+        <!-- GIFT BOX INTRO -->
+        <div id="gift-intro" onclick="openBox()">
+            <div class="gift-box-svg">ðŸŽ</div>
+            <p class="click-hint">âœ¨ tap to open âœ¨</p>
+        </div>
+
+        <!-- SCENE BOX (hidden until opened) -->
+        <div id="scene-box">
+            <p class="scene-top-label">âœ¦ Your Birthday World âœ¦</p>
+
+            <!-- DECORATIVE SPARKLES -->
+            <span class="sparkle" style="top:10%;left:8%;font-size:1.2rem;animation-delay:0s">â­</span>
+            <span class="sparkle" style="top:5%;left:50%;font-size:0.9rem;animation-delay:0.5s">âœ¨</span>
+            <span class="sparkle" style="top:15%;right:10%;font-size:1rem;animation-delay:1s">ðŸ’«</span>
+            <span class="sparkle" style="top:40%;left:3%;font-size:0.8rem;animation-delay:0.3s">â­</span>
+            <span class="sparkle" style="top:30%;right:5%;font-size:1.1rem;animation-delay:0.8s">âœ¨</span>
+
+            <!-- FLOOR WITH ITEMS -->
+            <div class="scene-floor">
+                <!-- BALLOON -->
+                <div class="item" id="balloon-item" onclick="popBalloon(this)" title="Click me!">
+                    <div class="item-emoji" id="balloon-emoji">ðŸŽˆ</div>
+                    <div class="item-label">Balloon</div>
+                    <div class="popup-msg" id="balloon-msg">Pop! ðŸŽŠ</div>
+                </div>
+
+                <!-- GIFT BOX -->
+                <div class="item" id="gift-item" onclick="openGift(this)" title="Click me!">
+                    <div class="item-emoji">ðŸŽ</div>
+                    <div class="item-label">Gift</div>
+                    <div class="popup-msg" id="gift-msg">A little surprise! ðŸ’</div>
+                </div>
+
+                <!-- CAKE (main) -->
+                <div class="item" id="cake-item" onclick="startCutting()" title="Click me!">
+                    <div class="item-emoji">ðŸŽ‚</div>
+                    <div class="item-label">Cake</div>
+                    <div class="popup-msg" id="cake-msg">Make a wish! ðŸ•¯ï¸</div>
+                </div>
+
+                <!-- ENVELOPE -->
+                <div class="item" id="letter-item" onclick="openLetter(this)" title="Click me!">
+                    <div class="item-emoji">ðŸ’Œ</div>
+                    <div class="item-label">Letter</div>
+                    <div class="popup-msg" id="letter-msg">A message for you ðŸ’œ</div>
+                </div>
+
+                <!-- STAR/CROWN -->
+                <div class="item" id="crown-item" onclick="showCrown(this)" title="Click me!">
+                    <div class="item-emoji">ðŸ‘‘</div>
+                    <div class="item-label">Crown</div>
+                    <div class="popup-msg" id="crown-msg">You're a Queen! ðŸ‘‘</div>
+                </div>
+            </div>
+
+            <p
+                style="text-align:center;font-size:0.75rem;color:rgba(216,180,254,0.35);margin-top:1rem;letter-spacing:0.08em;">
+                âœ¦ click each item to interact âœ¦
+            </p>
+        </div>
+
+        <div class="btn-wrapper animate-in" style="margin-top:2.5rem;">
+            <a href="meme.html" class="btn">â† Back</a>
+            <a href="letter.html" class="btn">Continue â†’</a>
+        </div>
+    </div>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- CAKE CUTTING FULLSCREEN SCENE              -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <div id="cutting-scene">
+        <div class="cut-stage">
+            <div id="big-cake">ðŸŽ‚</div>
+            <div id="knife">ðŸ”ª</div>
+            <div id="cake-left">ðŸ°</div>
+            <div id="cake-right">ðŸ°</div>
+        </div>
+
+        <div id="celebrate-msg">
+            <h2>Happy Birthday, Madam Jii! ðŸ’œ</h2>
+            <p>"Just like this cake â€” you are layered with beauty,<br>sweetened with grace, and absolutely
+                irresistible."</p>
+            <button class="replay-btn" onclick="replayCutting()">ðŸ”„ Again!</button>
+            <button class="replay-btn" onclick="closeCutting()"
+                style="background:linear-gradient(135deg,#4c1d95,#6d28d9);">âœ“ Done</button>
+        </div>
+    </div>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- NOTE / LETTER OVERLAY                      -->
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <div id="note-overlay" onclick="closeNote(event)">
+        <div class="note-card" id="note-card">
+            <div class="note-emoji" id="note-emoji">ðŸ’Œ</div>
+            <p class="note-text" id="note-text">Loading...</p>
+            <button class="note-close" onclick="closeNote()">Close âœ•</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           WEB AUDIO API â€” Sound Engine
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let ctx = null;
+
+        function getCtx() {
+            if (!ctx) ctx = new AudioCtx();
+            return ctx;
+        }
+
+        function playTone(freq, type = 'sine', dur = 0.3, vol = 0.4, delay = 0) {
+            const ac = getCtx();
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ac.currentTime + delay);
+            gain.gain.setValueAtTime(0, ac.currentTime + delay);
+            gain.gain.linearRampToValueAtTime(vol, ac.currentTime + delay + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + delay + dur);
+            osc.start(ac.currentTime + delay);
+            osc.stop(ac.currentTime + delay + dur + 0.05);
+        }
+
+        function playJingle() {
+            // happy birthday arpeggio
+            const notes = [261, 261, 293, 261, 349, 329, 261, 261, 293, 261, 392, 349];
+            const times = [0, 0.22, 0.44, 0.7, 0.9, 1.2, 1.6, 1.82, 2.04, 2.3, 2.5, 2.8];
+            notes.forEach((f, i) => playTone(f, 'triangle', 0.25, 0.4, times[i]));
+        }
+
+        function playCandleFlicker() {
+            [400, 500, 350, 450].forEach((f, i) => playTone(f, 'sine', 0.1, 0.2, i * 0.08));
+        }
+
+        function playKnifeSlide() {
+            const ac = getCtx();
+            const buff = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
+            const data = buff.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.15 * (1 - i / data.length);
+            const src = ac.createBufferSource();
+            src.buffer = buff;
+            const flt = ac.createBiquadFilter();
+            flt.type = 'bandpass';
+            flt.frequency.value = 3000;
+            src.connect(flt);
+            flt.connect(ac.destination);
+            src.start();
+        }
+
+        function playPop() {
+            const ac = getCtx();
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.connect(g); g.connect(ac.destination);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, ac.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(50, ac.currentTime + 0.2);
+            g.gain.setValueAtTime(0.5, ac.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.2);
+            osc.start(); osc.stop(ac.currentTime + 0.25);
+        }
+
+        function playTwinkle() {
+            [800, 1000, 1200].forEach((f, i) => playTone(f, 'sine', 0.15, 0.3, i * 0.1));
+        }
+
+        function playChime() {
+            [523, 659, 784, 1047].forEach((f, i) => playTone(f, 'triangle', 0.4, 0.3, i * 0.15));
+        }
+
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           OPEN BOX
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        function openBox() {
+            playChime();
+            const intro = document.getElementById('gift-intro');
+            intro.classList.add('hide');
+            spawnConfetti(30, ['ðŸ’œ', 'â­', 'âœ¨', 'ðŸŽŠ']);
+            setTimeout(() => {
+                intro.style.display = 'none';
+                const box = document.getElementById('scene-box');
+                box.classList.add('show');
+                playTwinkle();
+            }, 600);
+        }
+
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           BALLOON POP
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        let balloonPopped = false;
+        function popBalloon(el) {
+            if (balloonPopped) return;
+            balloonPopped = true;
+            playPop();
+            document.getElementById('balloon-emoji').textContent = 'ðŸ’¥';
+            el.style.pointerEvents = 'none';
+            showPopup('balloon-msg');
+            spawnMiniParticles(el, ['ðŸŽŠ', 'ðŸ’œ', 'â­'], 12);
+            setTimeout(() => {
+                document.getElementById('balloon-emoji').textContent = 'ðŸŽˆ';
+                balloonPopped = false;
+                el.style.pointerEvents = 'auto';
+            }, 2000);
+        }
+
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           GIFT BOX OPEN
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        function openGift(el) {
+            playTwinkle();
+            el.querySelector('.item-emoji').textContent = 'ðŸŽ€';
+            showPopup('gift-msg');
+            spawnMiniParticles(el, ['ðŸ’', 'ðŸŒŸ', 'âœ¨'], 10);
+            setTimeout(() => {
+                showNote('ðŸŽ', '"Wrapped just for you â€”\nbecause you deserve all the beautiful things.\nHappy Birthday, Madam Jii! ðŸ’œ"');
+            }, 600);
+        }
+
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           LETTER
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        function openLetter(el) {
+            playChime();
+            el.querySelector('.item-emoji').textContent = 'ðŸ“¬';
+            showPopup('letter-msg');
+            setTimeout(() => {
+                showNote('ðŸ’Œ',
+                    '"On this special day, remember â€”\nyou are someone extraordinary.\nEvery room you enter becomes brighter.\nStay magical, stay you. ðŸ’œ\n\nAlways yours."');
+            }, 400);
+        }
+
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           CROWN
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        function showCrown(el) {
+            playJingle();
+            showPopup('crown-msg');
+            spawnMiniParticles(el, ['ðŸ‘‘', 'ðŸ’œ', 'â­', 'âœ¨'], 15);
+            spawnConfetti(20, ['ðŸ‘‘', 'ðŸ’œ', 'â­']);
+        }
+
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           NOTE OVERLAY helpers
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        function showNote(emoji, text) {
+            document.getElementById('note-emoji').textContent = emoji;
+            document.getElementById('note-text').textContent = text;
+            document.getElementById('note-overlay').classList.add('active');
+        }
+
+        function closeNote(e) {
+            if (e && e.target !== document.getElementById('note-overlay') && !e.target.classList.contains('note-close')) return;
+            document.getElementById('note-overlay').classList.remove('active');
+        }
+
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           POPUP BUBBLE
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        function showPopup(id) {
+            const el = document.getElementById(id);
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 1800);
+        }
+
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           CAKE CUTTING SCENE
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        function startCutting() {
+            showPopup('cake-msg');
+            setTimeout(() => runCuttingScene(), 400);
+        }
+
+        let cuttingRunning = false;
+        function runCuttingScene() {
+            if (cuttingRunning) return;
+            cuttingRunning = true;
+
+            const scene = document.getElementById('cutting-scene');
+            const bigCake = document.getElementById('big-cake');
+            const knife = document.getElementById('knife');
+            const cakeLeft = document.getElementById('cake-left');
+            const cakeRight = document.getElementById('cake-right');
+            const celebMsg = document.getElementById('celebrate-msg');
+
+            // Reset
+            bigCake.style.display = 'block';
+            bigCake.classList.remove('flicker');
+            knife.classList.remove('drop', 'done');
+            cakeLeft.classList.remove('split');
+            cakeRight.classList.remove('split');
+            cakeLeft.style.opacity = '0';
+            cakeRight.style.opacity = '0';
+            celebMsg.classList.remove('show');
+            scene.classList.add('active');
+
+            // Step 1: candles flicker
+            setTimeout(() => {
+                bigCake.classList.add('flicker');
+                playCandleFlicker();
+            }, 400);
+
+            // Step 2: knife appears & drops
+            setTimeout(() => {
+                knife.classList.add('drop');
+                playKnifeSlide();
+            }, 1400);
+
+            // Step 3: knife finishes
+            setTimeout(() => {
+                knife.classList.add('done');
+            }, 2700);
+
+            // Step 4: cake splits
+            setTimeout(() => {
+                bigCake.style.display = 'none';
+                knife.style.opacity = '0';
+                cakeLeft.classList.add('split');
+                cakeRight.classList.add('split');
+                playPop();
+                spawnConfetti(80, ['ðŸŽŠ', 'ðŸ’œ', 'ðŸŒ¸', 'â­', 'ðŸ’«', 'ðŸŽˆ']);
+            }, 3000);
+
+            // Step 5: celebration text
+            setTimeout(() => {
+                celebMsg.classList.add('show');
+                playJingle();
+            }, 3600);
+        }
+
+        function replayCutting() {
+            cuttingRunning = false;
+            runCuttingScene();
+        }
+
+        function closeCutting() {
+            document.getElementById('cutting-scene').classList.remove('active');
+            cuttingRunning = false;
+            // reset knife opacity for next time
+            document.getElementById('knife').style.opacity = '';
+        }
+
+        /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+           CONFETTI
+        â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+        function spawnConfetti(count, emojis) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'confetti-piece';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.cssText = `
+                left: ${Math.random() * 100}vw;
+                font-size: ${0.8 + Math.random() * 1.4}rem;
+                animation-duration: ${1.5 + Math.random() * 2}s;
+                animation-delay: ${Math.random() * 0.5}s;
+                background: transparent;
+                width: auto; height: auto;
+            `;
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        /* Mini particles that burst from an element */
+        function spawnMiniParticles(el, emojis, count) {
+            const rect = el.getBoundingClientRect();
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'float-heart';
+                p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                p.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 60) + 'px';
+                p.style.top = (rect.top + rect.height / 2) + 'px';
+                p.style.animationDuration = (0.8 + Math.random() * 0.8) + 's';
+                p.style.animationDelay = (Math.random() * 0.3) + 's';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1800);
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For Madam Jii</title>
+    <meta name="description" content="A special birthday celebration for Madam Jii">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .letter-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(216, 180, 254, 0.2);
+            border-radius: 18px;
+            padding: 3.5rem 3rem;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(155, 81, 224, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.02);
+            text-align: left;
+            position: relative;
+        }
+
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            box-shadow: 0 0 20px rgba(216, 180, 254, 0.1);
+            pointer-events: none;
+            animation: pulseBorder 4s infinite alternate;
+        }
+
+        @keyframes pulseBorder {
+            0% {
+                box-shadow: 0 0 20px rgba(216, 180, 254, 0.1)
+            }
+
+            100% {
+                box-shadow: 0 0 40px rgba(216, 180, 254, 0.3)
+            }
+        }
+
+        h2.letter-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+            color: var(--color-accent-lavender);
+        }
+
+        .typing-container {
+            min-height: 250px;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--color-text-main);
+            font-weight: 300;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.1rem;
+            background-color: var(--color-accent-lavender);
+            margin-left: 2px;
+            vertical-align: middle;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .sign-off {
+            text-align: right;
+            margin-top: 2rem;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--color-accent-lavender);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        .btn-wrapper {
+            text-align: center;
+            margin-top: 2.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        .sign-off.show,
+        .btn-wrapper.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="fade-out">
+    <canvas id="starfield"></canvas>
+    <div class="container animate-in">
+        <div class="letter-card">
+            <h2 class="letter-title glow-text">A Letter For Madam Jii</h2>
+            <div class="typing-container">
+                <span id="typing-text"
+                    data-text="Today is a celebration of the remarkable person you are.|You carry a grace that commands the room and a warmth that invites everyone in.|I wanted to create something that reflects just a fraction of your elegance.|May this year bring you as much joy as you effortlessly give to others.|Keep shining, keep leading, and always stay exactly as you are... extraordinary.">
+                </span><span class="typing-cursor"></span>
+            </div>
+            <div class="sign-off">Always. ðŸ’œ</div>
+            <div class="btn-wrapper">
+                <a href="game.html" class="btn">â† Back</a>
+                <a href="final.html" class="btn">One last thingâ€¦ â†’</a>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
